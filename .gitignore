@@ -1,0 +1,16 @@
+node_modules/
+dist/
+data/*.sqlite
+data/*.sqlite-*
+tmp/
+.env
+.DS_Store
+sbom.npm.json
+
+# Private/internal documentation. Publish sanitized docs from docs/public/ instead.
+docs/project/
+docs/splunk-integration.md
+output/pdf/
+
+# Private/richer samples. Keep public examples synthetic.
+samples/botsv3-splunk-results.json
