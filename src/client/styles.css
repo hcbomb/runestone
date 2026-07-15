@@ -743,6 +743,120 @@ code {
   font-size: 12px;
 }
 
+.validation-card {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #cbd9dd;
+  border-radius: 8px;
+  background: #f7fbfa;
+}
+
+.validation-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.validation-heading h4,
+.validation-heading p,
+.validation-grid,
+.validation-grid dd {
+  margin: 0;
+}
+
+.validation-heading h4 {
+  color: #20333a;
+  font-size: 13px;
+}
+
+.validation-heading p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.decision-badge {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #e9eef2;
+  color: #34434c;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.decision-badge.accept {
+  background: #d9f2df;
+  color: #225c2b;
+}
+
+.decision-badge.reject {
+  background: #fae2df;
+  color: #8a1f16;
+}
+
+.decision-badge.needs-data {
+  background: #fff0cf;
+  color: #705019;
+}
+
+.decision-badge.backlog {
+  background: #e5e1f3;
+  color: #43316f;
+}
+
+.validation-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.validation-grid div {
+  display: grid;
+  gap: 3px;
+}
+
+.validation-grid dt {
+  color: #3b4852;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.validation-grid dd {
+  color: #42515c;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.decision-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.decision-button {
+  min-height: 30px;
+  border: 1px solid #c7d3d8;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #2f3d46;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.decision-button.selected {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: #084d48;
+}
+
 .empty-state {
   display: flex;
   align-items: center;
@@ -809,7 +923,8 @@ code {
   }
 
   .form-grid,
-  .metric-row {
+  .metric-row,
+  .decision-row {
     grid-template-columns: 1fr;
   }
 }

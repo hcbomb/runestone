@@ -21,7 +21,7 @@ export function StatusStrip({ health }: StatusStripProps) {
       <div className="status-item wide">
         <Database size={16} aria-hidden="true" />
         <span>Store</span>
-        <strong>{health?.databasePath ? health.databasePath.replace(`${window.location.origin}/`, "") : "sqlite"}</strong>
+        <strong>{displayDatabasePath(health?.databasePath)}</strong>
       </div>
       <div className="status-item">
         <ShieldCheck size={16} aria-hidden="true" />
@@ -30,4 +30,18 @@ export function StatusStrip({ health }: StatusStripProps) {
       </div>
     </section>
   );
+}
+
+function displayDatabasePath(databasePath?: string) {
+  if (!databasePath) {
+    return "sqlite";
+  }
+
+  const normalized = databasePath.replaceAll("\\", "/");
+  const dataPathStart = normalized.lastIndexOf("/data/");
+  if (dataPathStart >= 0) {
+    return normalized.slice(dataPathStart + 1);
+  }
+
+  return normalized.split("/").slice(-2).join("/");
 }

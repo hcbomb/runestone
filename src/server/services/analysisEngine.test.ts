@@ -30,7 +30,7 @@ describe("analysis engine", () => {
 
   it("uses query text as mapping evidence when events are unavailable", () => {
     const findings = runRuleMapping([], {
-      query: 'index=botsv3 "EventCode=1102" OR "wevtutil cl"'
+      query: 'index=synthetic "EventCode=1102" OR "wevtutil cl"'
     });
 
     expect(findings[0]?.techniqueId).toBe("T1070.001");

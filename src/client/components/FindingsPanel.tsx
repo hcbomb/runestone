@@ -1,5 +1,8 @@
 import { Download, FileSearch, Lightbulb, Network } from "lucide-react";
+import { useState } from "react";
 import type { AnalysisResult, AttackTechnique, D3FendTechnique } from "../../shared/types.js";
+
+type ValidationDecision = "unreviewed" | "accept" | "reject" | "needs-data" | "backlog";
 
 type FindingsPanelProps = {
   analysis?: AnalysisResult;
@@ -10,6 +13,8 @@ type FindingsPanelProps = {
 };
 
 export function FindingsPanel({ analysis, selectedTechniqueId, techniques, d3fend, onDownloadLayer }: FindingsPanelProps) {
+  const [decisions, setDecisions] = useState<Record<string, ValidationDecision>>({});
+
   if (!analysis) {
     return (
       <section className="findings-panel empty-workspace">
@@ -106,12 +111,100 @@ export function FindingsPanel({ analysis, selectedTechniqueId, techniques, d3fen
                   return <span key={id}>{defensiveTechnique ? `${id} ${defensiveTechnique.name}` : id}</span>;
                 })}
               </div>
+
+              <ValidationCard
+                decision={decisions[finding.techniqueId] ?? "unreviewed"}
+                finding={finding}
+                onDecision={(decision) =>
+                  setDecisions((current) => ({
+                    ...current,
+                    [finding.techniqueId]: decision
+                  }))
+                }
+              />
             </article>
           ))
         )}
       </div>
     </section>
   );
+}
+
+function ValidationCard({
+  finding,
+  decision,
+  onDecision
+}: {
+  finding: AnalysisResult["findings"][number];
+  decision: ValidationDecision;
+  onDecision: (decision: ValidationDecision) => void;
+}) {
+  const candidateLogic = finding.splunkSearches[0] ?? finding.detectionIdeas[0] ?? "Create a focused query around the observed evidence and required telemetry.";
+
+  return (
+    <div className="validation-card">
+      <div className="validation-heading">
+        <div>
+          <h4>Validation card</h4>
+          <p>Decide whether this mapping is ready to use, needs more telemetry, or belongs in the detection backlog.</p>
+        </div>
+        <span className={`decision-badge ${decision}`}>{decisionLabel(decision)}</span>
+      </div>
+
+      <dl className="validation-grid">
+        <div>
+          <dt>Hypothesis</dt>
+          <dd>Detect {finding.techniqueName.toLowerCase()} behavior when similar evidence appears in local telemetry.</dd>
+        </div>
+        <div>
+          <dt>Required telemetry</dt>
+          <dd>{finding.dataSources.join(", ") || "Source event data with user, host, and timestamp context."}</dd>
+        </div>
+        <div>
+          <dt>Candidate logic</dt>
+          <dd>
+            <code>{candidateLogic}</code>
+          </dd>
+        </div>
+        <div>
+          <dt>Expected true positive</dt>
+          <dd>Evidence repeats with matching behavior, relevant user/host context, and a plausible adversary sequence.</dd>
+        </div>
+        <div>
+          <dt>Expected false positive</dt>
+          <dd>Approved administration, lab activity, vulnerability scanning, or noisy baseline behavior explains the event.</dd>
+        </div>
+      </dl>
+
+      <div className="decision-row" aria-label={`Validation decision for ${finding.techniqueId}`}>
+        {(["accept", "reject", "needs-data", "backlog"] as ValidationDecision[]).map((nextDecision) => (
+          <button
+            className={decision === nextDecision ? "decision-button selected" : "decision-button"}
+            key={`${finding.techniqueId}-${nextDecision}`}
+            onClick={() => onDecision(nextDecision)}
+            type="button"
+          >
+            {decisionLabel(nextDecision)}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function decisionLabel(decision: ValidationDecision): string {
+  switch (decision) {
+    case "accept":
+      return "Accept";
+    case "reject":
+      return "Reject";
+    case "needs-data":
+      return "Needs data";
+    case "backlog":
+      return "Backlog";
+    case "unreviewed":
+      return "Unreviewed";
+  }
 }
 
 function Metric({ label, value }: { label: string; value: number }) {

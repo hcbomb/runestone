@@ -42,6 +42,10 @@ The analyst marks each card:
 
 The analyst can export a Navigator-style layer or use the local analysis history for follow-up.
 
+## Screenshots
+
+See [Screenshots](screenshots.md) for a captured public-safe working session.
+
 ## Public Demo Data
 
 Public demos should use synthetic or intentionally safe sample data only. Do not publish real customer, employer, incident, SIEM, or endpoint evidence.

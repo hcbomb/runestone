@@ -39,6 +39,8 @@ flowchart LR
 | [API Overview](api-overview.md) | See the public HTTP surface at a high level. |
 | [Detection Validation Overview](detection-validation-overview.md) | Understand validation cards and analyst decisions. |
 | [Sample Workflow](sample-workflow.md) | Walk through the intended analyst experience. |
+| [Screenshots](screenshots.md) | View a public-safe working session from import through validation. |
+| [System Impact](system-impact.md) | Understand the local footprint, stored data, and BOTS data posture. |
 | [Security and Privacy](security-privacy.md) | Learn the local-first and untrusted-input posture. |
 | [Security and Quality Checks](security-checks.md) | Understand the public CI, audit, SBOM, and review baseline. |
 | [Known Limitations](known-limitations.md) | Understand current POC boundaries. |

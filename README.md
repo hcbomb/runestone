@@ -124,9 +124,19 @@ Runestone currently focuses on the core detection workflow:
 - Mark analyst decisions.
 - Export or preserve the analysis locally.
 
+## Screenshots
+
+![Evidence import](docs/public/assets/screenshots/01-evidence-import.png)
+
+![Analysis workspace](docs/public/assets/screenshots/02-analysis-results.png)
+
+![Validation decision](docs/public/assets/screenshots/03-validation-decision.png)
+
 ## Public Documentation
 
 The public documentation packet lives in [docs/public/README.md](docs/public/README.md).
+
+See [System Impact](docs/public/system-impact.md) for the current local footprint and BOTS data posture.
 
 The private rebuild packet is intentionally not part of the public repository.
 

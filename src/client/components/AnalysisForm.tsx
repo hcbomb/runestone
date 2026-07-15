@@ -9,11 +9,11 @@ type AnalysisFormProps = {
 };
 
 export function AnalysisForm({ onSubmit, loading }: AnalysisFormProps) {
-  const [title, setTitle] = useState("BOTSv3 investigation slice");
-  const [source, setSource] = useState<SourceKind>("splunk");
-  const [query, setQuery] = useState('index=botsv3 (powershell OR "EventCode=4625" OR lsass OR sourcetype=stream:dns)');
+  const [title, setTitle] = useState("Public synthetic detection workflow sample");
+  const [source, setSource] = useState<SourceKind>("sample");
+  const [query, setQuery] = useState('index=synthetic (cmd.exe OR "EventCode=4625")');
   const [raw, setRaw] = useState(sampleEvidence);
-  const [notes, setNotes] = useState("Paste Splunk JSON, JSONL, CSV, or raw event lines. The POC maps seeded high-signal patterns first.");
+  const [notes, setNotes] = useState("Use synthetic public data for demos. The POC maps seeded public rules first, then builds analyst validation context.");
   const [useLlm, setUseLlm] = useState(false);
   const [model, setModel] = useState("llama3.1:8b");
 

@@ -13,7 +13,7 @@ export type MappingRule = {
   splunkSearches: string[];
 };
 
-const splunkIndexHint = 'index=botsv3 OR index=*';
+const splunkIndexHint = "index=synthetic OR index=*";
 
 export const mappingRules: MappingRule[] = [
   {
